@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Madrid</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#252432;--muted:#666273;--line:#eae6e0;--accent:#5c41ad;--pale:#eee8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9476db;outline-offset:2px}
+header{background:#fff;border-bottom:1px solid var(--line)}.bar,main{max-width:1240px;margin:auto;padding-inline:clamp(12px,4vw,48px)}.bar{min-height:69px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:750}.logo{display:grid;place-items:center;background:var(--accent);color:white;width:35px;height:35px;border-radius:10px}.status{color:var(--muted);font-size:12px;text-align:right}
+main{padding-block:38px}.kicker{color:var(--accent);font-weight:750;font-size:11px;letter-spacing:.15em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0}h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.045em;margin:7px 0}h2{font-size:clamp(23px,3vw,33px);text-transform:capitalize}.intro{color:var(--muted);margin:0 0 25px}.top,.controls,.tabs,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top,.controls{justify-content:space-between}.tabs{padding:4px;background:#eeebe5;border-radius:12px}.tabs button,.plain,.primary{border:0;border-radius:8px;padding:9px 13px;background:transparent}.tabs button[aria-pressed=true],.plain{background:#fff;box-shadow:0 1px 3px #25243218}.primary{background:var(--accent);color:#fff;font-weight:700}.workspace{display:flex;gap:18px;align-items:start;margin-top:18px}.surface,aside{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}.surface{flex:1;min-width:0}.controls{padding:18px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekday{text-align:center;background:#f7f5f1;color:var(--muted);padding:11px 0;font-size:12px;font-weight:700}.day{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:91px;background:white;text-align:left;display:flex;flex-direction:column;align-items:start;padding:7px;gap:5px;min-width:0}.day:nth-child(7n){border-right:0}.day:hover,.day[aria-pressed=true]{background:var(--pale)}.day.other{background:#f8f7f3;color:#706d76}.number{display:grid;place-items:center;width:25px;height:25px;font-weight:650;font-size:13px}.today .number{background:var(--accent);border-radius:50%;color:white}.pill{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:5px;padding:3px 6px;font-size:11px;font-weight:650;background:var(--pale);color:#4d338f}.nacional{background:#fae9dd;color:#913c16}.regional{background:#e3f3ee;color:#1f6654}.local{background:#fae6ed;color:#8c3656}.legend{padding:13px 16px}.legend a{margin-left:auto;font-size:12px;color:var(--accent)}.coverage{color:var(--muted);padding:0 16px;font-size:12px}
+aside{width:310px;flex:none;padding:18px;position:sticky;top:12px}aside .controls{padding:0 0 12px}aside h2{font-size:25px}label{display:block;font-weight:650;margin:10px 0}input,textarea,select{width:100%;border:1px solid #d8d1df;border-radius:8px;background:#fff;padding:9px;margin-top:4px;color:var(--ink)}textarea{min-height:85px;resize:vertical}.entry,.agenda-row{background:#faf8fe;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;overflow-wrap:anywhere}.entry p{white-space:pre-wrap;margin:6px 0}.agenda{padding:0 18px 15px}.agenda-row{width:100%;display:flex;align-items:center;gap:12px;text-align:left}.date-badge{flex:0 0 56px;text-align:center;font-size:12px;color:var(--accent);font-weight:700}.agenda-row .pill{margin-top:4px;width:max-content}.error{color:#a02343}.hint{font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:860px){aside{position:fixed;inset:0 0 0 auto;width:min(100%,340px);z-index:2;border-radius:15px 0 0 15px;overflow:auto;box-shadow:0 0 0 100vmax #19122655}}@media(max-width:600px){main{padding-block:22px}.controls{padding:12px}.day{padding:3px;min-height:65px}.day .pill{font-size:9px;padding:2px 3px}.number{width:22px;height:22px}}
+
+.habit-content{padding:0 18px 22px}.habit-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.habit-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.habit-heading strong{font-size:16px}.habit-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.habit-check{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #d8d1df;background:white;border-radius:8px;padding:9px 2px;font-size:14px}.habit-check[aria-pressed=true]{background:var(--pale);border-color:var(--accent);color:var(--accent)}.habit-check:disabled{opacity:.5;cursor:default}.habit-add{display:flex;align-items:center;gap:10px}.habit-add input{margin:0}.habit-add button{flex:none}.habit-progress{font-size:14px;color:var(--muted)}.habit-card progress{width:100%;height:7px;accent-color:var(--accent);margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18m-13 5h3m2 0h3"/></svg></span> Agenda Madrid</div><div id="status" class="status" role="status">Conectando…</div></div></header>
+<main>
+<div class="kicker">Tu agenda personal · Madrid</div><h1>Mi calendario</h1><p class="intro">Tus notas, recordatorios y festivos en un mismo lugar.</p>
+<div class="top"><nav class="tabs" aria-label="Vistas"><button id="agendaTab" aria-pressed="true">Próximos eventos</button><button id="calendarTab" aria-pressed="false">Calendario</button><button id="habitsTab" aria-pressed="false">Hábitos</button></nav><button id="addToday" class="primary">＋ Nueva nota</button></div>
+<div class="workspace">
+<section class="surface" aria-label="Vista de la agenda">
+<div id="calendar" hidden><div class="controls"><h2 id="month"></h2><div><button id="prev" class="plain" aria-label="Mes anterior">‹</button> <button id="todayBtn" class="plain">Hoy</button> <button id="next" class="plain" aria-label="Mes siguiente">›</button></div></div><div class="grid" id="grid"></div>
+<div class="legend"><span class="pill nacional">España</span><span class="pill regional">Comunidad de Madrid</span><span class="pill local">Madrid capital</span><a href="https://www.comunidad.madrid/empleo/calendario-laboral-comunidad-madrid-municipios" target="_blank" rel="noopener">Fuente oficial ↗</a></div><p class="coverage">Festivos oficiales cargados para 2026 y 2027.</p></div>
+<div id="agenda"><div class="controls"><h2>Próximos eventos</h2></div><div id="upcoming" class="agenda"></div></div>
+<div id="habits" hidden>
+<div class="controls"><div><h2>Mis hábitos</h2><p class="hint">Marca cada día lo que has conseguido.</p></div><div><button id="habitPrev" class="plain" aria-label="Semana anterior">‹</button> <button id="habitToday" class="plain">Esta semana</button> <button id="habitNext" class="plain" aria-label="Semana siguiente">›</button></div></div>
+<div class="habit-content"><p id="habitWeek"></p><p id="habitFeedback" role="status" class="hint">Cargando hábitos…</p><div id="habitList"></div>
+<form id="habitForm"><label for="habitName">Añadir un hábito</label><div class="habit-add"><input id="habitName" required maxlength="80" placeholder="Por ejemplo, leer o dormir bien"><button class="primary" id="habitCreate">Añadir</button></div></form></div></div>
+</section>
+<aside id="panel" hidden aria-labelledby="selectedLabel"><div class="controls"><div><div class="kicker">Detalle del día</div><h2 id="selectedLabel"></h2></div><button id="close" class="plain" aria-label="Cerrar panel">×</button></div><div id="daily"></div>
+<form id="form"><label>Título<input name="title" required maxlength="100" placeholder="¿Qué quieres recordar?"></label><label>Tipo<select name="kind"><option>Nota</option><option>Recordatorio</option></select></label><label>Detalles<textarea name="body" maxlength="4000" placeholder="Añade más información…"></textarea></label>
+<button class="primary" id="save">Guardar</button> <button type="button" class="plain" id="cancelEdit" hidden>Cancelar edición</button><p id="feedback" class="hint" role="status"></p></form></aside>
+</div>
+</main>
+<script>
+const holidayYears = {
+  2026: [['01-01','Año Nuevo'],['01-06','Reyes'],['04-02','Jueves Santo','regional'],['04-03','Viernes Santo'],['05-01','Fiesta del Trabajo'],['05-02','Día de la Comunidad de Madrid','regional'],['05-15','San Isidro','local'],['08-15','Asunción de la Virgen'],['10-12','Fiesta Nacional de España'],['11-02','Todos los Santos (traslado)'],['11-09','La Almudena','local'],['12-07','Día de la Constitución (traslado)'],['12-08','Inmaculada Concepción'],['12-25','Navidad']],
+  2027: [['01-01','Año Nuevo'],['01-06','Reyes'],['03-19','San José','regional'],['03-25','Jueves Santo','regional'],['03-26','Viernes Santo'],['05-01','Fiesta del Trabajo'],['05-15','San Isidro','local'],['08-16','Asunción de la Virgen (traslado)'],['10-12','Fiesta Nacional de España'],['11-01','Todos los Santos'],['11-09','La Almudena','local'],['12-06','Día de la Constitución'],['12-08','Inmaculada Concepción'],['12-25','Navidad']]
+};
+const kinds = {nacional:'España',regional:'Comunidad de Madrid',local:'Madrid capital'};
+const holidays = Object.entries(holidayYears).flatMap(([year,items]) =>
+  items.map(([date,title,scope='nacional']) => ({day:year+'-'+date,title,scope,kind:kinds[scope]})));
+const $ = id => document.getElementById(id);
+const make = (tag,label='',className='') => {
+  const el=document.createElement(tag);
+  el.textContent=label;
+  el.className=className;
+  return el;
+};
+const dateKey = date => [date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate()].map(n=>String(n).padStart(2,'0')).join('-');
+const asDate = day => new Date(day+'T00:00:00Z');
+const madridToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
+const format = (date,opts) => date.toLocaleDateString('es-ES',{...opts,timeZone:'UTC'});
+const civil = (year,month,day) => new Date(Date.UTC(year,month,day));
+let view=asDate(madridToday()), selected=null, notes=[], editId=null, busy=false, syncing=false;
+let returnFocus;
+const form=$('form');
+const events=()=>[...holidays,...notes];
+function renderCalendar(){
+  const year=view.getUTCFullYear(), month=view.getUTCMonth();
+  $('month').textContent=format(view,{month:'long',year:'numeric'});
+  const first=civil(year,month,1), offset=(first.getUTCDay()+6)%7;
+  const days=civil(year,month+1,0).getUTCDate();
+  const items=events();
+  const cells=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(day=>make('div',day,'weekday'));
+  for(let i=0;i<Math.ceil((offset+days)/7)*7;i++){
+    const date=civil(year,month,1-offset+i), key=dateKey(date);
+    const button=make('button','','day'+(date.getUTCMonth()!==month?' other':'')+(key===madridToday()?' today':''));
+    button.dataset.day=key;
+    button.setAttribute('aria-pressed',String(key===selected));
+    button.setAttribute('aria-label',format(date,{dateStyle:'full'}));
+    button.append(make('span',date.getUTCDate(),'number'));
+    const entries=items.filter(item=>item.day===key);
+    entries.slice(0,2).forEach(item=>button.append(make('span',item.title,'pill '+(item.scope||''))));
+    if(entries.length>2) button.append(make('span','+'+(entries.length-2),'hint'));
+    button.onclick=()=>openDay(key,button);
+    cells.push(button);
+  }
+  $('grid').replaceChildren(...cells);
+}
+function renderAgenda(){
+  const upcoming=events().filter(item=>item.day>=madridToday()).sort((a,b)=>a.day.localeCompare(b.day));
+  $('upcoming').replaceChildren(...upcoming.map(item=>{
+    const row=make('button','','agenda-row');
+    const desc=make('div');
+    desc.append(make('strong',item.title),make('span',item.kind,'pill '+(item.scope||'')));
+    row.append(make('span',format(asDate(item.day),{day:'numeric',month:'short',year:'numeric'}),'date-badge'),desc);
+    row.onclick=()=>openDay(item.day,row);
+    return row;
+  }));
+  if(!upcoming.length) $('upcoming').append(make('p','No hay eventos próximos.','hint'));
+}
+function renderDaily(){
+  $('daily').replaceChildren();
+  if(!selected)return;
+  for(const item of events().filter(item=>item.day===selected)){
+    const card=make('div','','entry');
+    card.append(make('span',item.kind,'pill '+(item.scope||'')),make('p',item.title));
+    if(item.body)card.append(make('p',item.body,'hint'));
+    if(item.id){
+      const edit=make('button','Editar','plain'), remove=make('button','Eliminar','plain');
+      edit.onclick=()=>{
+        if(busy)return;
+        editId=item.id;
+        for(const key of ['title','kind','body'])form.elements[key].value=item[key];
+        $('cancelEdit').hidden=false;
+        form.elements.title.focus();
+      };
+      remove.onclick=()=>{if(!busy && confirm('¿Eliminar «'+item.title+'»?')) mutate({id:item.id,remove:true});};
+      card.append(edit,' ',remove);
+    }
+    $('daily').append(card);
+  }
+}
+function resetForm(){
+  editId=null;
+  form.reset();
+  $('cancelEdit').hidden=true;
+  $('feedback').textContent='';
+}
+function openDay(day,trigger){
+  if(busy)return;
+  if(selected!==day)resetForm();
+  returnFocus=trigger;
+  selected=day;
+  $('selectedLabel').textContent=format(asDate(day),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('panel').hidden=false;
+  renderDaily();
+  document.querySelectorAll('.day').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.day===day)));
+  $('close').focus();
+}
+function closePanel(){
+  if(busy || !selected)return;
+  const old=selected;
+  selected=null;
+  resetForm();
+  $('panel').hidden=true;
+  const button=document.querySelector('.day[data-day="'+old+'"]');
+  if(button)button.setAttribute('aria-pressed','false');
+  (returnFocus?.isConnected?returnFocus:(!$('calendar').hidden&&button)||$('addToday')).focus();
+}
+async function refresh(){
+  if(syncing||busy)return;
+  syncing=true;
+  try{
+    const response=await fetch('/api/entries');
+    if(response.status===401){
+      const link=make('a','Desbloquea la agenda para sincronizar');
+      link.href='/';
+      $('status').replaceChildren(link);
+      return;
+    }
+    if(!response.ok)throw new Error();
+    const next=await response.json();
+    $('status').textContent='● Sincronizado · Madrid';
+    if(!busy && JSON.stringify(next)!==JSON.stringify(notes)){
+      notes=next;
+      renderCalendar();renderAgenda();renderDaily();
+    }
+  }catch{
+    $('status').textContent='Sin conexión con la agenda';
+  }finally{syncing=false;}
+}
+async function mutate(payload){
+  if(busy)return;
+  busy=true;
+  for(const el of form.elements)el.disabled=true;
+  $('feedback').textContent='Guardando…';
+  try{
+    const response=await fetch('/api/entries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!response.ok)throw new Error(await response.text());
+    notes=notes.filter(item=>item.id!==payload.id);
+    if(!payload.remove)notes.push(payload);
+    if(!payload.remove || editId===payload.id)resetForm();
+    $('feedback').textContent=payload.remove?'Eliminado':'Guardado en tu agenda';
+    renderCalendar();renderAgenda();renderDaily();
+  }catch(error){
+    $('feedback').textContent=error.message||'No se pudo guardar. Inténtalo de nuevo.';
+  }finally{
+    busy=false;
+    for(const el of form.elements)el.disabled=false;
+  }
+  refresh();
+}
+form.onsubmit=event=>{
+  event.preventDefault();
+  const title=form.elements.title.value.trim();
+  if(!title){$('feedback').textContent='Escribe un título.';return;}
+  mutate({id:editId||crypto.randomUUID(),day:selected,title,kind:form.elements.kind.value,body:form.elements.body.value});
+};
+function tab(showCalendar){
+  $('habits').hidden=true;
+  $('habitsTab').setAttribute('aria-pressed','false');
+  $('calendar').hidden=!showCalendar;
+  $('agenda').hidden=showCalendar;
+  $('calendarTab').setAttribute('aria-pressed',String(showCalendar));
+  $('agendaTab').setAttribute('aria-pressed',String(!showCalendar));
+}
+$('calendarTab').onclick=()=>tab(true);
+$('agendaTab').onclick=()=>tab(false);
+$('prev').onclick=()=>{view=civil(view.getUTCFullYear(),view.getUTCMonth()-1,1);renderCalendar();};
+$('next').onclick=()=>{view=civil(view.getUTCFullYear(),view.getUTCMonth()+1,1);renderCalendar();};
+$('todayBtn').onclick=()=>{view=asDate(madridToday());renderCalendar();};
+$('addToday').onclick=()=>{openDay(madridToday(),$('addToday'));if(!busy){resetForm();form.elements.title.focus();}};
+$('close').onclick=closePanel;
+$('cancelEdit').onclick=resetForm;
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closePanel();});
+window.addEventListener('focus',()=>{refresh();loadHabits();});
+setInterval(()=>{refresh();loadHabits();},15000);
+renderCalendar();renderAgenda();refresh();
+
+let habitData={definitions:[],days:[]}, habitWeek=asDate(madridToday()), habitBusy=false, habitLoading=false;
+function weekDates(){
+  const start=new Date(habitWeek);
+  start.setUTCDate(start.getUTCDate()-(start.getUTCDay()+6)%7);
+  return Array.from({length:7},(_,i)=>civil(start.getUTCFullYear(),start.getUTCMonth(),start.getUTCDate()+i));
+}
+function renderHabits(){
+  const dates=weekDates(), keys=dates.map(dateKey), today=madridToday();
+  $('habitWeek').textContent=format(dates[0],{day:'numeric',month:'long'})+' – '+format(dates[6],{day:'numeric',month:'long',year:'numeric'});
+  $('habitNext').disabled=keys[6]>=today;
+  const cards=habitData.definitions.map(habit=>{
+    const checked=new Set(habitData.days.filter(item=>item.habit_id===habit.id).map(item=>item.day));
+    const completed=keys.filter(key=>checked.has(key)).length;
+    const card=make('div','','habit-card'), heading=make('div','','habit-heading');
+    heading.append(make('strong',habit.title),make('span',completed+' / 7 días','habit-progress'));
+    const progress=document.createElement('progress');
+    progress.max=7;progress.value=completed;progress.setAttribute('aria-label','Progreso semanal de '+habit.title);
+    const buttons=make('div','','habit-days');
+    dates.forEach((date,i)=>{
+      const key=keys[i], done=checked.has(key), button=make('button','','habit-check');
+      button.append(make('span',format(date,{weekday:'short'})),make('strong',date.getUTCDate()),make('span',done?'✓':'○'));
+      button.setAttribute('aria-label',habit.title+', '+format(date,{dateStyle:'full'}));
+      button.setAttribute('aria-pressed',String(done));
+      button.disabled=habitBusy||key>today;
+      button.onclick=()=>saveHabit({action:'check',id:habit.id,day:key,done:!done});
+      buttons.append(button);
+    });
+    card.append(heading,progress,buttons);
+    return card;
+  });
+  $('habitList').replaceChildren(...cards);
+}
+async function loadHabits(){
+  if(habitBusy||habitLoading)return;
+  habitLoading=true;
+  try{
+    const response=await fetch('/api/habits');
+    if(!response.ok)throw new Error(response.status===401?'Desbloquea la agenda para ver tus hábitos.':'No se pudieron cargar los hábitos. Se volverá a intentar.');
+    const data=await response.json();
+    if(!habitBusy){habitData=data;renderHabits();$('habitFeedback').textContent='Guardado y sincronizado entre tus dispositivos.';}
+  }catch(error){$('habitFeedback').textContent=error.message;}
+  finally{habitLoading=false;}
+}
+async function saveHabit(payload){
+  if(habitBusy)return;
+  habitBusy=true;
+  $('habitCreate').disabled=true;
+  $('habitFeedback').textContent='Guardando…';
+  renderHabits();
+  try{
+    const response=await fetch('/api/habits',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!response.ok)throw new Error(await response.text());
+    if(payload.action==='create'){
+      habitData.definitions.push({id:payload.id,title:payload.title});
+      $('habitForm').reset();
+    }else{
+      habitData.days=habitData.days.filter(item=>item.habit_id!==payload.id||item.day!==payload.day);
+      if(payload.done)habitData.days.push({habit_id:payload.id,day:payload.day});
+    }
+    $('habitFeedback').textContent='Guardado y sincronizado entre tus dispositivos.';
+  }catch(error){$('habitFeedback').textContent=error.message||'No se pudo guardar. Inténtalo de nuevo.';}
+  finally{habitBusy=false;$('habitCreate').disabled=false;renderHabits();}
+}
+$('habitsTab').onclick=()=>{
+  $('calendar').hidden=true;$('agenda').hidden=true;$('habits').hidden=false;
+  $('calendarTab').setAttribute('aria-pressed','false');$('agendaTab').setAttribute('aria-pressed','false');
+  $('habitsTab').setAttribute('aria-pressed','true');closePanel();loadHabits();
+};
+$('habitPrev').onclick=()=>{habitWeek.setUTCDate(habitWeek.getUTCDate()-7);renderHabits();};
+$('habitNext').onclick=()=>{habitWeek.setUTCDate(habitWeek.getUTCDate()+7);renderHabits();};
+$('habitToday').onclick=()=>{habitWeek=asDate(madridToday());renderHabits();};
+$('habitForm').onsubmit=event=>{
+  event.preventDefault();
+  const title=$('habitName').value.trim();
+  if(title)saveHabit({action:'create',id:crypto.randomUUID(),title});
+};
+loadHabits();
+</script>
+</body>
+</html>
