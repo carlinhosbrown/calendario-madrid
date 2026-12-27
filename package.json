@@ -1,0 +1,27 @@
+{
+  "name": "calendario-madrid",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_PASSWORD": {
+        "description": "Elige tu contraseña de acceso, entre 16 y 128 caracteres."
+      },
+      "SESSION_SECRET": {
+        "description": "Cadena aleatoria de al menos 32 caracteres, distinta de tu contraseña. Genera una con openssl rand -hex 32."
+      },
+      "DB": {
+        "description": "Base de datos privada donde se guardan las notas y el seguimiento de hábitos."
+      }
+    }
+  }
+}

@@ -25,12 +25,18 @@ async function entries(request, env) {
 export default {
   async fetch(request,env) {
     const path = new URL(request.url).pathname;
-    if (!['/','/unlock','/api/entries','/api/habits'].includes(path)) return new Response('Página no encontrada.',{status:404});
+    if (!['/','/unlock','/api/entries','/api/habits','/logout'].includes(path)) return new Response('Página no encontrada.',{status:404});
     try {
-      const blocked = await passwordGate(request,env,path);
+      const standalone = env.AUTH_MODE === 'standalone';
+      if (standalone) {
+        const headers = new Headers(request.headers);
+        headers.set('oai-authenticated-user-id','personal');
+        request = new Request(request,{headers});
+      }
+      const blocked = await (standalone ? standaloneGate(request,env,path) : passwordGate(request,env,path));
       if (blocked) return blocked;
       const response = path === '/'
-        ? new Response(page,{headers:{'Content-Type':'text/html; charset=utf-8'}})
+        ? new Response(standalone ? page.replace('<!-- session-controls -->','<form method="post" action="/logout"><button class="plain">Bloquear agenda</button></form>') : page,{headers:{'Content-Type':'text/html; charset=utf-8'}})
         : path === '/api/habits' ? await habits(request,env) : await entries(request,env);
       response.headers.set('Cache-Control','private, no-store');
       return response;

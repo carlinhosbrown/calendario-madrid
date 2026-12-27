@@ -81,6 +81,10 @@ async function passwordGate(request, env, path) {
     if (difference) return lockPage(false,'La contraseña es incorrecta.',401);
   }
 
+  return issueSession(lock);
+}
+
+async function issueSession(lock) {
   const expires = String(Math.floor(Date.now()/1000)+sessionSeconds);
   const signature = hex(await crypto.subtle.sign('HMAC',await sessionKey(lock,'sign'),encoder.encode(expires)));
   return new Response(null,{status:303,headers:{
