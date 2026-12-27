@@ -37,7 +37,7 @@ button{background:#5c41ad;color:#fff;border:0;border-radius:8px;padding:10px 16p
 ${message?'<p class="error" role="alert">'+message+'</p>':''}
 <form action="/unlock" method="post"><label>Contraseña<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="${setup?'new-password':'current-password'}"></label>
 ${confirm}<button>${setup?'Guardar contraseña':'Entrar'}</button></form></main></body></html>`;
-  return new Response(html,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
+  return new Response(html,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'same-origin'}});
 }
 
 async function passwordGate(request, env, path) {
